@@ -1,0 +1,416 @@
+{
+  "id": "ed774fcf-5c0c-4c33-b61d-ddeca8548b11",
+  "revision": 0,
+  "last_node_id": 17,
+  "last_link_id": 27,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "CheckpointLoaderSimple",
+      "pos": [80, 600],
+      "size": [385, 98],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {"name": "MODEL", "type": "MODEL", "slot_index": 0, "links": [13]},
+        {"name": "CLIP", "type": "CLIP", "slot_index": 1, "links": []},
+        {"name": "VAE", "type": "VAE", "slot_index": 2, "links": [10, 18, 21, 24]}
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.16.4",
+        "Node name for S&R": "CheckpointLoaderSimple"
+      },
+      "widgets_values": ["sd3.5_large.safetensors"]
+    },
+    {
+      "id": 2,
+      "type": "TripleCLIPLoader",
+      "pos": [80, 160],
+      "size": [315, 106],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {"name": "CLIP", "type": "CLIP", "slot_index": 0, "links": [14, 15]}
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.16.4",
+        "Node name for S&R": "TripleCLIPLoader"
+      },
+      "widgets_values": [
+        "clip_l.safetensors",
+        "clip_g.safetensors",
+        "t5xxl_fp16.safetensors"
+      ]
+    },
+    {
+      "id": 3,
+      "type": "CLIPTextEncode",
+      "pos": [520, 120],
+      "size": [432, 192],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {"name": "clip", "type": "CLIP", "link": 14}
+      ],
+      "outputs": [
+        {"name": "CONDITIONING", "type": "CONDITIONING", "slot_index": 0, "links": [1]}
+      ],
+      "title": "Positive Prompt",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.16.4",
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "a bottle with a rainbow galaxy inside it on top of a wooden table on a snowy mountain top with the ocean and clouds in the background"
+      ],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 4,
+      "type": "CLIPTextEncode",
+      "pos": [520, 360],
+      "size": [432, 192],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {"name": "clip", "type": "CLIP", "link": 15}
+      ],
+      "outputs": [
+        {"name": "CONDITIONING", "type": "CONDITIONING", "slot_index": 0, "links": [2]}
+      ],
+      "title": "Negative Prompt",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.16.4",
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [""],
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 5,
+      "type": "RALUNoiseSource",
+      "pos": [980, 640],
+      "size": [270, 178],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {"name": "NOISE", "type": "NOISE", "links": [3]}
+      ],
+      "properties": {
+        "Node name for S&R": "RALUNoiseSource"
+      },
+      "widgets_values": [512, 512, 1, 0, "randomize", "correlated_ralu"]
+    },
+    {
+      "id": 6,
+      "type": "EmptySD3LatentImage",
+      "pos": [1300, 640],
+      "size": [315, 106],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {"name": "LATENT", "type": "LATENT", "slot_index": 0, "links": [4]}
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.16.4",
+        "Node name for S&R": "EmptySD3LatentImage"
+      },
+      "widgets_values": [512, 512, 1]
+    },
+    {
+      "id": 7,
+      "type": "SD3LowResDenoise",
+      "pos": [1680, 520],
+      "size": [280, 234],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {"name": "model", "type": "MODEL", "link": 13},
+        {"name": "conditioning", "type": "CONDITIONING", "link": 1},
+        {"name": "latent", "type": "LATENT", "link": 4},
+        {"name": "noise_state", "type": "NOISE", "link": 3},
+        {"name": "negative_conditioning", "shape": 7, "type": "CONDITIONING", "link": 2}
+      ],
+      "outputs": [
+        {"name": "latent", "type": "LATENT", "slot_index": 0, "links": [5]},
+        {"name": "preview_latent", "type": "LATENT", "slot_index": 1, "links": [9]},
+        {"name": "debug_info", "type": "STRING", "slot_index": 2, "links": []}
+      ],
+      "properties": {
+        "Node name for S&R": "SD3LowResDenoise"
+      },
+      "widgets_values": [10, 0.6, 2, 5.45, 1]
+    },
+    {
+      "id": 8,
+      "type": "SD3HighResDenoise",
+      "pos": [2060, 520],
+      "size": [300, 170],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {"name": "model", "type": "MODEL", "link": 16},
+        {"name": "conditioning", "type": "CONDITIONING", "link": 26},
+        {"name": "negative_conditioning", "type": "CONDITIONING", "link": 27},
+        {"name": "latent", "type": "LATENT", "link": 5}
+      ],
+      "outputs": [
+        {"name": "latent", "type": "LATENT", "slot_index": 0, "links": [20]},
+        {"name": "upscaled_preview_latent", "type": "LATENT", "slot_index": 1, "links": [17]},
+        {"name": "noised_preview_latent", "type": "LATENT", "slot_index": 2, "links": [23]},
+        {"name": "debug_info", "type": "STRING", "slot_index": 3, "links": []}
+      ],
+      "properties": {
+        "Node name for S&R": "SD3HighResDenoise"
+      },
+      "widgets_values": [28, 5.45, 0]
+    },
+    {
+      "id": 9,
+      "type": "VAEDecode",
+      "pos": [2060, 160],
+      "size": [210, 46],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {"name": "samples", "type": "LATENT", "link": 9},
+        {"name": "vae", "type": "VAE", "link": 10}
+      ],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "slot_index": 0, "links": [11]}
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.16.4",
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 10,
+      "type": "SaveImage",
+      "pos": [2320, 120],
+      "size": [315, 270],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {"name": "images", "type": "IMAGE", "link": 11}
+      ],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.16.4",
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": ["ComfyUI_SD3.5_lowres_preview"]
+    },
+    {
+      "id": 11,
+      "type": "VAEDecode",
+      "pos": [2480, 360],
+      "size": [210, 46],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {"name": "samples", "type": "LATENT", "link": 17},
+        {"name": "vae", "type": "VAE", "link": 18}
+      ],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "slot_index": 0, "links": [19]}
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.16.4",
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 12,
+      "type": "SaveImage",
+      "pos": [2740, 320],
+      "size": [315, 270],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {"name": "images", "type": "IMAGE", "link": 19}
+      ],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.16.4",
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": ["ComfyUI_SD3.5_highres_upscaled_preview"]
+    },
+    {
+      "id": 13,
+      "type": "VAEDecode",
+      "pos": [2480, 640],
+      "size": [210, 46],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {"name": "samples", "type": "LATENT", "link": 23},
+        {"name": "vae", "type": "VAE", "link": 21}
+      ],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "slot_index": 0, "links": [22]}
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.16.4",
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 14,
+      "type": "SaveImage",
+      "pos": [2740, 600],
+      "size": [315, 270],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {"name": "images", "type": "IMAGE", "link": 22}
+      ],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.16.4",
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": ["ComfyUI_SD3.5_highres_noised_preview"]
+    },
+    {
+      "id": 15,
+      "type": "VAEDecode",
+      "pos": [2480, 920],
+      "size": [210, 46],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {"name": "samples", "type": "LATENT", "link": 20},
+        {"name": "vae", "type": "VAE", "link": 24}
+      ],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "slot_index": 0, "links": [25]}
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.16.4",
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 16,
+      "type": "SaveImage",
+      "pos": [2740, 880],
+      "size": [315, 270],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {"name": "images", "type": "IMAGE", "link": 25}
+      ],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.16.4",
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": ["ComfyUI_SD3.5_highres_final"]
+    },
+    {
+      "id": 17,
+      "type": "Note",
+      "pos": [80, 860],
+      "size": [600, 220],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {"text": ""},
+      "widgets_values": [
+        "Debug workflow for SD3.5 two-stage RALU.\n\nOutputs:\n1. lowres finished preview\n2. highres nearest-upscaled preview\n3. highres NT-DM noised preview\n4. final highres result\n\nUse this file to localize grid artifacts to upsampling or noise injection."
+      ],
+      "color": "#243",
+      "bgcolor": "#365"
+    }
+  ],
+  "links": [
+    [1, 3, 0, 7, 1, "CONDITIONING"],
+    [2, 4, 0, 7, 4, "CONDITIONING"],
+    [3, 5, 0, 7, 3, "NOISE"],
+    [4, 6, 0, 7, 2, "LATENT"],
+    [5, 7, 0, 8, 3, "LATENT"],
+    [9, 7, 1, 9, 0, "LATENT"],
+    [10, 1, 2, 9, 1, "VAE"],
+    [11, 9, 0, 10, 0, "IMAGE"],
+    [13, 1, 0, 7, 0, "MODEL"],
+    [14, 2, 0, 3, 0, "CLIP"],
+    [15, 2, 0, 4, 0, "CLIP"],
+    [16, 1, 0, 8, 0, "MODEL"],
+    [17, 8, 1, 11, 0, "LATENT"],
+    [18, 1, 2, 11, 1, "VAE"],
+    [19, 11, 0, 12, 0, "IMAGE"],
+    [20, 8, 0, 15, 0, "LATENT"],
+    [21, 1, 2, 13, 1, "VAE"],
+    [22, 13, 0, 14, 0, "IMAGE"],
+    [23, 8, 2, 13, 0, "LATENT"],
+    [24, 1, 2, 15, 1, "VAE"],
+    [25, 15, 0, 16, 0, "IMAGE"],
+    [26, 3, 0, 8, 1, "CONDITIONING"],
+    [27, 4, 0, 8, 2, "CONDITIONING"]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "SD3.5 Highres Debug",
+      "bounding": [40, 80, 3120, 1120],
+      "color": "#9e6d3f",
+      "font_size": 24,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.7,
+      "offset": [164.0, 78.0]
+    },
+    "workflowRendererVersion": "LG",
+    "qgn_navigation_groups": [],
+    "qgn_locked": false,
+    "frontendVersion": "1.41.20"
+  },
+  "version": 0.4
+}

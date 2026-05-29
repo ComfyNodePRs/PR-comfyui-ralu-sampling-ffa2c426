@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Runtime outputs and caches
+outputs/
+output/
+logs/
+*.log
+data/
+cache/
+checkpoints/
+
+# Model weights and large binary artifacts
+models/
+*.safetensors
+*.gguf
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.onnx
+*.zip
+*.tar
+*.tar.gz
+*.7z
+
+# Build artifacts
+build/
+cmake-build-*/
+compile_commands.json
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+
+# Local editor/system files
+.DS_Store
+.idea/
+.vscode/
+

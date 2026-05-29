@@ -1,0 +1,40 @@
+# ComfyUI RALU Sampling Nodes
+
+This is a standalone export of the ComfyUI custom nodes used for FLUX and SD3 RALU sampling experiments.
+
+## Install
+
+Copy or symlink this directory into `ComfyUI/custom_nodes/`:
+
+```bash
+cd /path/to/ComfyUI/custom_nodes
+ln -s /path/to/RALU_GitHub/comfyui-ralu-sampling ComfyUI-RALU-Sampling
+```
+
+Restart ComfyUI after installing.
+
+## Main Files
+
+- `nodes_ralu_sampling.py`: node definitions and ComfyUI mappings.
+- `ralu_engine.py`: shared RALU helper logic.
+- `ralu_flux_runtime.py`: FLUX RALU runtime.
+- `ralu_family_adapters.py`: model-family adapters.
+- `sd3_two_stage_runtime.py`: SD3 two-stage low/high-res runtime.
+- `ralu_helpers.py`: utility functions and debug-info helpers.
+
+## Example Workflows
+
+Example workflow JSON files are in `examples/workflows/`:
+
+- `flux_ralu.json`
+- `flux_dev_t5fp16.json`
+- `sd3.5-ralu.json`
+- `sd3.5-lowres-test.json`
+- `sd3.5-highres-debug.json`
+
+These workflows refer to common ComfyUI model filenames such as `flux1-dev.safetensors`, `sd3.5_large.safetensors`, `clip_l.safetensors`, `clip_g.safetensors`, `t5xxl_fp16.safetensors`, and `ae.safetensors`. Put the corresponding model files in the standard ComfyUI model folders before running.
+
+## Notes
+
+The FLUX path is closer to the original mixed-token RALU structure. The SD3 path is a two-stage approximation and was mainly used to study grid artifacts and SD3's regular latent-grid limitations.
+
