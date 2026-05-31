@@ -19,7 +19,10 @@ Restart ComfyUI if it was already running. In the ComfyUI interface, load one of
 ```text
 custom_nodes/ComfyUI-RALU-Sampling/examples/workflows/flux_ralu.json
 custom_nodes/ComfyUI-RALU-Sampling/examples/workflows/sd3.5-ralu.json
+custom_nodes/ComfyUI-RALU-Sampling/examples/workflows/ralu_flux_minimal_00001_.png
 ```
+
+The PNG example contains embedded ComfyUI workflow metadata. Drag it directly onto the ComfyUI canvas to load the corresponding minimal FLUX RALU workflow.
 
 The workflows expect model files in the standard ComfyUI model folders. The package can also be symlinked into `custom_nodes/` when developing locally.
 
@@ -34,9 +37,10 @@ The workflows expect model files in the standard ComfyUI model folders. The pack
 
 ## Example Workflows
 
-Example workflow JSON files are in `examples/workflows/`:
+Example workflow files are in `examples/workflows/`:
 
 - `flux_ralu.json`
+- `ralu_flux_minimal_00001_.png`: generated minimal FLUX RALU output image with embedded drag-and-drop workflow metadata.
 - `flux_dev_t5fp16.json`
 - `sd3.5-ralu.json`
 - `sd3.5-lowres-test.json`
