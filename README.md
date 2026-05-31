@@ -2,16 +2,26 @@
 
 This is a standalone export of the ComfyUI custom nodes used for FLUX and SD3 RALU sampling experiments.
 
-## Install
+## Quick Start / Installation
 
-Copy or symlink this directory into `ComfyUI/custom_nodes/`:
+Clone the node package into an existing ComfyUI installation:
 
 ```bash
 cd /path/to/ComfyUI/custom_nodes
-ln -s /path/to/RALU_GitHub/comfyui-ralu-sampling ComfyUI-RALU-Sampling
+git clone https://github.com/Milkyawaway/comfyui-ralu-sampling.git ComfyUI-RALU-Sampling
+cd /path/to/ComfyUI
+python -m pip install opencv-python numpy typing-extensions
+python main.py
 ```
 
-Restart ComfyUI after installing.
+Restart ComfyUI if it was already running. In the ComfyUI interface, load one of:
+
+```text
+custom_nodes/ComfyUI-RALU-Sampling/examples/workflows/flux_ralu.json
+custom_nodes/ComfyUI-RALU-Sampling/examples/workflows/sd3.5-ralu.json
+```
+
+The workflows expect model files in the standard ComfyUI model folders. The package can also be symlinked into `custom_nodes/` when developing locally.
 
 ## Main Files
 
@@ -37,4 +47,3 @@ These workflows refer to common ComfyUI model filenames such as `flux1-dev.safet
 ## Notes
 
 The FLUX path is closer to the original mixed-token RALU structure. The SD3 path is a two-stage approximation and was mainly used to study grid artifacts and SD3's regular latent-grid limitations.
-
